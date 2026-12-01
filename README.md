@@ -44,6 +44,7 @@ github-copilotのアシスタントは、「ずんだもん」人格にしてい
 - `dist/` を Cloudflare Workers の静的アセットとして配信している(独自ドメイン `plog.s20024.com`、設定は [wrangler.jsonc](wrangler.jsonc))。
 - `main` への push で Workers Builds がビルド・デプロイする(Build command: `npm run build` / Deploy command: `npx wrangler deploy`)。
 - 手元からデプロイする場合は `npm run deploy`(要 `npx wrangler login`)。
+- 末尾スラッシュなしの URL は `worker/index.js` で 301 リダイレクトにしている(静的アセットだけだと 307 になるため)。
 - 以前は GitHub Pages で配信していた。
 
 ## サイト内検索 (Pagefind)
