@@ -34,9 +34,17 @@ github-copilotのアシスタントは、「ずんだもん」人格にしてい
 | `npm run dev`             | Starts local dev server at `localhost:4321`                |
 | `npm run build`           | Build your production site to `./dist/` (+ Pagefind index) |
 | `npm run preview`         | Preview your build locally, before deploying               |
+| `npm run deploy`          | Build and deploy to Cloudflare Workers (`wrangler deploy`) |
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check`           |
 | `npm run astro -- --help` | Get help using the Astro CLI                               |
 | `npx prettier --write .`  | Format your code                                           |
+
+## デプロイ (Cloudflare Workers)
+
+- `dist/` を Cloudflare Workers の静的アセットとして配信している(独自ドメイン `plog.s20024.com`、設定は [wrangler.jsonc](wrangler.jsonc))。
+- `main` への push で Workers Builds がビルド・デプロイする(Build command: `npm run build` / Deploy command: `npx wrangler deploy`)。
+- 手元からデプロイする場合は `npm run deploy`(要 `npx wrangler login`)。
+- 以前は GitHub Pages で配信していた。
 
 ## サイト内検索 (Pagefind)
 

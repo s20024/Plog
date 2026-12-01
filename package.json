@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "deploy": "astro build && wrangler deploy",
     "astro": "astro",
     "format": "prettier --write ."
   },
@@ -32,6 +33,7 @@
     "prettier": "^3.5.3",
     "prettier-plugin-astro": "^0.14.1",
     "rehype-external-links": "^3.0.0",
-    "sass": "^1.86.3"
+    "sass": "^1.86.3",
+    "wrangler": "^4.169.1"
   }
 }
