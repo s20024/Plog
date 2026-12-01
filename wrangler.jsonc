@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "plog",
+  "compatibility_date": "2026-11-01",
+  // astro build の出力 dist/ (Pagefind の検索インデックス含む) をそのまま静的アセットとして配信する
+  "assets": {
+    "directory": "./dist",
+  },
+  "routes": [
+    {
+      "pattern": "plog.s20024.com",
+      "custom_domain": true,
+    },
+  ],
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+  },
+}
