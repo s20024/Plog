@@ -1,10 +1,15 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "plog",
+  "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
-  // astro build の出力 dist/ (Pagefind の検索インデックス含む) をそのまま静的アセットとして配信する
+  // astro build の出力 dist/ (Pagefind の検索インデックス含む) を静的アセットとして配信する
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    // ページの URL だけ worker/index.js を通す(307 → 301 の差し替え)。
+    // ビルド済みの JS・CSS・画像・検索インデックスは Worker を通さず直接配信する
+    "run_worker_first": ["/*", "!/_astro/*", "!/pagefind/*", "!/images/*", "!/fonts/*"],
   },
   "routes": [
     {
