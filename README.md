@@ -38,6 +38,7 @@ github-copilotのアシスタントは、「ずんだもん」人格にしてい
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check`           |
 | `npm run astro -- --help` | Get help using the Astro CLI                               |
 | `npx prettier --write .`  | Format your code                                           |
+| `npm run pwa-assets`      | Regenerate PWA icons / screenshots (see below)             |
 
 ## デプロイ (Cloudflare Workers)
 
@@ -59,6 +60,14 @@ github-copilotのアシスタントは、「ずんだもん」人格にしてい
 - `npm run dev` では、前回のビルドで生成したインデックス(`dist/pagefind/`)を配信する(astro-pagefind の機能)。
   - 開発中に検索するには、先に一度 `npm run build` を実行しておく。
   - 開発中に追加・変更した記事は、再度 `npm run build` するまで検索結果に反映されない。
+
+## Web App Manifest (PWA)
+
+- `public/manifest.webmanifest` でホーム画面への追加・インストールに対応している(Service Worker は無いのでオフラインでは動かない)。
+- アイコンとスクリーンショットは `npm run pwa-assets` で作る([scripts/generate-pwa-assets.mjs](scripts/generate-pwa-assets.mjs))。
+  - `public/icons/` … `public/images/logo@1024.png`(団子)から、透過の `icon-*`、白背景でセーフゾーンに収めた `maskable-*`、iOS 用の `apple-touch-icon.png` を作る
+  - `public/screenshots/` … `npm run build` 済みの `dist/` のトップを Playwright で撮る(PC 1280x720 / スマホ 390x844@2x)。インストール画面に出るほか、`wide.jpg` は記事以外のページの OGP 画像も兼ねる
+  - `npm run pwa-assets -- icons` / `npm run pwa-assets -- screenshots` で片方だけ作り直せる。Playwright は依存に入れていないので、無ければ `npm i -D playwright && npx playwright install chromium`
 
 ## Todoメモ
 

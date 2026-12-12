@@ -8,7 +8,8 @@
     "preview": "astro preview",
     "deploy": "astro build && wrangler deploy",
     "astro": "astro",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "pwa-assets": "node scripts/generate-pwa-assets.mjs"
   },
   "dependencies": {
     "github-markdown-css": "^5.8.1",
