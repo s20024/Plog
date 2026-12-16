@@ -9,7 +9,7 @@
     "binding": "ASSETS",
     // ページの URL だけ worker/index.js を通す(307 → 301 の差し替え)。
     // ビルド済みの JS・CSS・画像・検索インデックスは Worker を通さず直接配信する
-    "run_worker_first": ["/*", "!/_astro/*", "!/pagefind/*", "!/images/*", "!/fonts/*"],
+    "run_worker_first": ["/*", "!/_astro/*", "!/pagefind/*", "!/images/*", "!/fonts/*", "!/icons/*", "!/screenshots/*"],
   },
   "routes": [
     {

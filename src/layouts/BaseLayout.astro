@@ -4,7 +4,10 @@ import Header from '../components/layout/Header';
 import Footer from '../components/layout/Footer';
 import BackgroundDecoration from '../components/layout/BackgroundDecoration';
 import GoogleAnalytics from '../components/layout/GoogleAnalytics.astro';
-import { SITE_DESCRIPTION } from '../consts';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+// 記事に heroImage が無いページの OGP 画像(トップのスクリーンショット。npm run pwa-assets で作る)
+const DEFAULT_OG_IMAGE = '/screenshots/wide.jpg';
 
 export interface Props {
   title: string;
@@ -19,7 +22,7 @@ export interface Props {
 const {
   title,
   description = SITE_DESCRIPTION,
-  image = '/images/logo@256.png',
+  image = DEFAULT_OG_IMAGE,
   hideFooter = false,
   flush = false,
   noindex = false,
@@ -41,8 +44,20 @@ const ogImageURL = new URL(image, Astro.site).toString();
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageURL} />
+    {
+      image === DEFAULT_OG_IMAGE && (
+        <>
+          <meta property="og:image:type" content="image/jpeg" />
+          <meta property="og:image:width" content="1280" />
+          <meta property="og:image:height" content="720" />
+          <meta property="og:image:alt" content={`${SITE_TITLE} のトップページ`} />
+        </>
+      )
+    }
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_TITLE} />
+    <meta property="og:locale" content="ja_JP" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -50,7 +65,12 @@ const ogImageURL = new URL(image, Astro.site).toString();
 
     <title>{title}</title>
 
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <!-- PWA。アイコンとスクリーンショットは npm run pwa-assets で作る -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="apple-mobile-web-app-title" content="Plog" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
